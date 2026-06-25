@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Vision Pro - Enterprise Suite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Glassmorphism & Smooth Engine Utilities */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .light .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans min-h-screen flex">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-64 border-r border-slate-900 bg-slate-900/40 backdrop-blur-md p-4 flex flex-col justify-between hidden md:flex">
+        <div>
+            <div class="flex items-center gap-3 px-2 py-4 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center font-bold text-white shadow-lg shadow-orange-500/20">
+                    IV
+                </div>
+                <div>
+                    <h1 class="font-bold tracking-tight text-lg">Vision Pro</h1>
+                    <p class="text-xs text-slate-400">Interior Studio SaaS</p>
+                </div>
+            </div>
+
+            <nav class="space-y-1">
+                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all bg-amber-500 text-white shadow-lg shadow-amber-500/10">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+                </button>
+                <button onclick="switchTab('clients')" id="btn-clients" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60">
+                    <i data-lucide="users" class="w-4 h-4"></i> Client Hub
+                </button>
+                <button onclick="switchTab('projects')" id="btn-projects" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60">
+                    <i data-lucide="folder-kanban" class="w-4 h-4"></i> Active Pipeline
+                </button>
+                <button onclick="switchTab('planner2d')" id="btn-planner2d" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60">
+                    <i data-lucide="layers" class="w-4 h-4"></i> 2D CAD Planner
+                </button>
+                <button onclick="switchTab('studio3d')" id="btn-studio3d" class="nav-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/60">
+                    <i data-lucide="box" class="w-4 h-4"></i> 3D Render Studio
+                </button>
+            </nav>
+        </div>
+
+        <div class="space-y-2">
+            <button onclick="toggleDarkMode()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-800 transition text-sm text-slate-400">
+                <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+                <span id="theme-text">Toggle Light Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE CONTAINER -->
+    <main class="flex-1 p-8 overflow-y-auto max-h-screen">
+        
+        <!-- MODULE 1: DASHBOARD CONTAINER -->
+        <div id="view-dashboard" class="tab-view space-y-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight">Studio Matrix</h2>
+                    <p class="text-sm text-slate-400">Real-time enterprise dashboard metrics.</p>
+                </div>
+                <div class="text-xs bg-emerald-500/10 text-emerald-400 font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Systems Operational
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="p-3 w-fit rounded-xl bg-slate-800 text-amber-500 mb-4"><i data-lucide="users"></i></div>
+                    <p class="text-sm text-slate-400">Total Active Clients</p>
+                    <h3 class="text-3xl font-bold mt-1">148</h3>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="p-3 w-fit rounded-xl bg-slate-800 text-blue-500 mb-4"><i data-lucide="clock"></i></div>
+                    <p class="text-sm text-slate-400">Ongoing Projects</p>
+                    <h3 class="text-3xl font-bold mt-1">32</h3>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="p-3 w-fit rounded-xl bg-slate-800 text-emerald-500 mb-4"><i data-lucide="check-circle"></i></div>
+                    <p class="text-sm text-slate-400">Completed Projects</p>
+                    <h3 class="text-3xl font-bold mt-1">284</h3>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="p-3 w-fit rounded-xl bg-slate-800 text-rose-500 mb-4"><i data-lucide="wallet"></i></div>
+                    <p class="text-sm text-slate-400">Pending Payments</p>
+                    <h3 class="text-3xl font-bold mt-1">₹12.4 Lakhs</h3>
+                </div>
+            </div>
+
+            <!-- Simulated Analytical Graph Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl lg:col-span-2">
+                    <h4 class="font-semibold text-sm text-slate-400 uppercase tracking-wider mb-6">Revenue Analytics Vector</h4>
+                    <div class="h-64 flex items-end justify-between px-2 border-b border-slate-800">
+                        <div class="w-8 bg-gradient-to-t from-amber-600 to-amber-400 rounded-t-md h-[40%]"></div>
+                        <div class="w-8 bg-gradient-to-t from-amber-600 to-amber-400 rounded-t-md h-[60%]"></div>
+                        <div class="w-8 bg-gradient-to-t from-amber-600 to-amber-400 rounded-t-md h-[55%]"></div>
+                        <div class="w-8 bg-gradient-to-t from-amber-600 to-amber-400 rounded-t-md h-[80%]"></div>
+                        <div class="w-8 bg-gradient-to-t from-amber-600 to-amber-400 rounded-t-md h-[95%]"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <h4 class="font-semibold text-sm text-slate-400 uppercase tracking-wider mb-6">Design Typology Shares</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span>Luxury Villas</span><span>65%</span></div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full"><div class="bg-amber-500 h-2 rounded-full w-[65%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span>Corporate Offices</span><span>45%</span></div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full"><div class="bg-blue-500 h-2 rounded-full w-[45%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span>Modular Apartments</span><span>85%</span></div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full"><div class="bg-emerald-500 h-2 rounded-full w-[85%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 2: CLIENT HUB DIRECTORY & ONBOARDING FORM -->
+        <div id="view-clients" class="tab-view space-y-6 hidden">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight">Client Hub</h2>
+                    <p class="text-sm text-slate-400">Configure parameters, metadata budgets and asset deployment configurations.</p>
+                </div>
+                <button onclick="toggleForm()" id="toggle-form-btn" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Onboard New Client
+                </button>
+            </div>
+
+            <!-- Onboarding Form Template (Hidden dynamically) -->
+            <div id="client-form-container" class="glass-card p-8 rounded-2xl max-w-4xl mx-auto hidden">
+                <form class="space-y-6" onsubmit="event.preventDefault(); saveClientMock();">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Full Client Name</label>
+                            <input type="text" id="client-name" required placeholder="Aarav Sharma" class="w-full bg-slate-900 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Secure Phone Line</label>
+                            <input type="text" placeholder="+91 98765 43210" class="w-full bg-slate-900 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Email Address</label>
+                            <input type="email" placeholder="aarav@example.com" class="w-full bg-slate-900 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Property Layout Archetype</label>
+                            <select id="client-type" class="w-full bg-slate-900 border-none text-slate-400 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                                <option>Luxury Villa</option>
+                                <option>Penthouse Duplex</option>
+                                <option>Commercial Office Space</option>
+                                <option>Boutique Cafe</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Financial Allocation Cap (INR)</label>
+                            <input type="text" id="client-budget" required placeholder="₹45,00,000" class="w-full bg-slate-900 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Aesthetic Theme Alignment</label>
+                            <input type="text" id="client-theme" required placeholder="Japandi / Minimalist Modern" class="w-full bg-slate-900 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+                        <button type="button" onclick="toggleForm()" class="px-5 py-2.5 rounded-xl border border-slate-800 text-sm hover:bg-slate-900 transition">Cancel</button>
+                        <button type="submit" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-sm transition">Commit Client Record</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Client Feed Matrix Layout -->
+            <div id="clients-matrix" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-start pb-4 border-b border-slate-800 mb-4">
+                        <div>
+                            <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-400 font-mono">IV-2026-089</span>
+                            <h3 class="text-lg font-bold mt-1.5">Aarav Mehta</h3>
+                        </div>
+                        <span class="text-xs bg-amber-500/10 text-amber-400 px-2.5 py-1 rounded-full font-medium border border-amber-500/20">Luxury Villa</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-y-3 text-sm">
+                        <div><p class="text-xs text-slate-400">Target Budget</p><p class="font-semibold">₹45,00,000</p></div>
+                        <div><p class="text-xs text-slate-400">Jurisdiction Cluster</p><p class="font-semibold">Mumbai</p></div>
+                        <div class="col-span-2"><p class="text-xs text-slate-400">Visual Motif Layout</p><p class="font-semibold text-amber-400">Minimalist Modern</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 3: ACTIVE OPERATION PIPELINE -->
+        <div id="view-projects" class="tab-view space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight">Active Operation Pipeline</h2>
+                <p class="text-sm text-slate-400">Track current workflow execution progress vectors and assigned personnel data.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="glass-card p-6 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h4 class="font-bold text-lg">Mehta Structural Core Layout</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Project Manager: <span class="text-slate-200">Vikram Rathore</span></p>
+                    </div>
+                    <div><p class="text-xs text-slate-400">Site Execution State</p><p class="text-sm font-semibold">False Ceiling Framing</p></div>
+                    <div class="w-full md:w-64">
+                        <div class="flex justify-between text-xs mb-1"><span>Milestone Weight Vector</span><span>65%</span></div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full"><div class="bg-amber-500 h-1.5 rounded-full w-[65%]"></div></div>
+                    </div>
+                    <span class="text-xs bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-xl border border-emerald-500/20 font-medium">On Track</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 4: 2D CAD FLOOR PLANNER ENGINE -->
+        <div id="view-planner2d" class="tab-view space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight">2D CAD Floor Vector Engine</h2>
+                <p class="text-sm text-slate-400">Click on the structural canvas grid to instantly drop layout wall vectors.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-2xl space-y-4">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-400">Structural Canvas Node</h4>
+                    <button class="w-full text-left p-3 rounded-xl flex items-center gap-3 border border-amber-500 bg-amber-500/10 text-amber-400 text-sm font-medium">
+                        <i data-lucide="layers" class="w-4 h-4"></i> Active Node: Wall Vector
+                    </button>
+                    <button onclick="clearCanvas()" class="w-full text-center p-3 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-slate-950 border border-rose-500/20 text-rose-400 text-xs font-bold transition">
+                        Purge Geometric Mesh
+                    </button>
+                </div>
+                <div class="xl:col-span-3 flex justify-center bg-slate-900 border border-slate-800/80 p-6 rounded-2xl">
+                    <canvas id="cadCanvas" width="600" height="400" class="bg-slate-950 rounded-xl cursor-crosshair border border-slate-800 shadow-2xl" onclick="drawWallVector(event)"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 5: 3D PHOTOREALISTIC RENDERING ENVIRONMENT -->
+        <div id="view-studio3d" class="tab-view space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight">3D Virtual Space View Engine</h2>
+                <p class="text-sm text-slate-400">Simulated dynamic lighting, ambient occlusion models, and spatial geometry nodes via WebGL tracking matrix.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-2xl space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Geometric Asset Node</label>
+                        <select id="asset-selector" onchange="update3DPreview()" class="w-full bg-slate-900 border-none text-slate-300 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                            <option>Premium Leather Tufted Sofa</option>
+                            <option>Nordic Minimalist Wooden Lounge</option>
+                            <option>Modular Matte Kitchen Island</option>
+                        </select>
+                    </div>
+                    <div class="p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl text-xs text-amber-400 leading-relaxed">
+                        <strong>AI Space Engine Assistant:</strong> Current selected asset operates optimal depth clearances along primary vector margins.
+                    </div>
+                </div>
+                <div class="xl:col-span-3 relative h-[450px] bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 rounded-2xl flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    
+                    <!-- Simulated Matrix Mesh Plane -->
+                    <div class="w-80 h-80 border border-dashed border-amber-500/20 bg-amber-500/5 rounded-xl relative flex items-center justify-center transform perspective-500 rotate-x-45 shadow-2xl">
+                        <div class="absolute bg-gradient-to-t from-amber-600 to-amber-400 text-slate-950 text-xs font-bold px-4 py-3 rounded-xl shadow-2xl transform translate-z-10 animate-bounce">
+                            <span id="preview-mesh-text">Premium Leather Tufted Sofa</span>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-4 left-4 right-4 bg-slate-900/80 backdrop-blur-md px-4 py-3 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                        <span class="text-slate-400">Resolution Vector: <strong class="text-slate-200">4K Engine Mapping (Vulkan/WebGL)</strong></span>
+                        <button class="bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg">Trigger HQ Render Frame</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- CORE SYSTEM SCRIPT INTERACTION INTERFACE -->
+    <script>
+        // Initialize Core System Icons Framework
+        lucide.createIcons();
+
+        // View Tab Toggle Matrix Management
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-white', 'shadow-lg', 'shadow-amber-500/10');
+                btn.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('bg-amber-500', 'text-white', 'shadow-lg', 'shadow-amber-500/10');
+
+            if(tabId === 'planner2d') initCanvasGrid();
+        }
+
+        // Onboarding Form View Overlay Controller
+        function toggleForm() {
+            const container = document.getElementById('client-form-container');
+            const btn = document.getElementById('toggle-form-btn');
+            if(container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                btn.innerHTML = `<i data-lucide="eye" class="w-4 h-4"></i> View Directory`;
+            } else {
+                container.classList.add('hidden');
+                btn.innerHTML = `<i data-lucide="plus" class="w-4 h-4"></i> Onboard New Client`;
+            }
+            lucide.createIcons();
+        }
+
+        // Client Dynamic Array Commit Logic
+        function saveClientMock() {
+            const name = document.getElementById('client-name').value;
+            const type = document.getElementById('client-type').value;
+            const budget = document.getElementById('client-budget').value;
+            const theme = document.getElementById('client-theme').value;
+            const randomCode = `IV-2026-${Math.floor(100 + Math.random() * 900)}`;
+
+            const card = document.createElement('div');
+            card.className = 'glass-card p-6 rounded-2xl animate-fade-in';
+            card.innerHTML = `
+                <div class="flex justify-between items-start pb-4 border-b border-slate-800 mb-4">
+                    <div>
+                        <span class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-400 font-mono">${randomCode}</span>
+                        <h3 class="text-lg font-bold mt-1.5">${name}</h3>
+                    </div>
+                    <span class="text-xs bg-amber-500/10 text-amber-400 px-2.5 py-1 rounded-full font-medium border border-amber-500/20">${type}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-y-3 text-sm">
+                    <div><p class="text-xs text-slate-400">Target Budget</p><p class="font-semibold">${budget}</p></div>
+                    <div><p class="text-xs text-slate-400">Jurisdiction Cluster</p><p class="font-semibold">Local Node</p></div>
+                    <div class="col-span-2"><p class="text-xs text-slate-400">Visual Motif Layout</p><p class="font-semibold text-amber-400">${theme}</p></div>
+                </div>
+            `;
+            document.getElementById('clients-matrix').prepend(card);
+            toggleForm();
+        }
+
+        // CAD 2D Spatial Engine Interface
+        const canvas = document.getElementById('cadCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function initCanvasGrid() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 0.5;
+            const gridSize = 20;
+
+            for(let x=0; x<canvas.width; x+=gridSize) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for(let y=0; y<canvas.height; y+=gridSize) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+        }
+
+        function drawWallVector(event) {
+            const rect = canvas.getBoundingClientRect();
+            const x = Math.round((event.clientX - rect.left) / 20) * 20;
+            const y = Math.round((event.clientY - rect.top) / 20) * 20;
+
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 5;
+            ctx.fillStyle = '#f59e0b';
+
+            ctx.beginPath();
+            ctx.arc(x, y, 4, 0, 2 * Math.PI);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(x - 40, y);
+            ctx.lineTo(x + 40, y);
+            ctx.stroke();
+        }
+
+        function clearCanvas() {
+            initCanvasGrid();
+        }
+
+        // WebGL 3D Preview State Node Mapping
+        function update3DPreview() {
+            const selection = document.getElementById('asset-selector').value;
+            document.getElementById('preview-mesh-text').innerText = selection;
+        }
+
+        // Global Application Dark / Light Toggle Controls
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const text = document.getElementById('theme-text');
+            if(html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                text.innerText = "Toggle Dark Mode";
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                text.innerText = "Toggle Light Mode";
+            }
+        }
+    </script>
+</body>
+</html>
